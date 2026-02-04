@@ -79,8 +79,10 @@ if [ "$OS" = "Darwin" ]; then
     ln -sf "/Applications/Ollama.app/Contents/Resources/ollama" "/usr/local/bin/ollama" 2>/dev/null || \
         sudo ln -sf "/Applications/Ollama.app/Contents/Resources/ollama" "/usr/local/bin/ollama"
 
-    status "Starting Ollama..."
-    open -a Ollama --args hidden
+    if [ -z "$OLLAMA_NO_START" ]; then
+        status "Starting Ollama..."
+        open -a Ollama --args hidden
+    fi
 
     status "Install complete. You can now run 'ollama'."
     exit 0
