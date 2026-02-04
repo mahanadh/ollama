@@ -15,6 +15,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run install script
-        run: ./scripts/install.sh
+        run: sh ./scripts/install.sh
       - name: Verify ollama is available
         run: ollama --version
